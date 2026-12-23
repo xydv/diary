@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}page not found — {{ config.title }}{% endblock title %}
+
+{% block content %}
+<header>
+  <h1><a href="/">{{ config.title }}</a></h1>
+  <h2>page not found</h2>
+</header>
+<main>
+  <p>the requested diary page does not exist.</p>
+  <p><a href="/">back to diary archive</a></p>
+</main>
+{% endblock content %}

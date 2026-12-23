@@ -1,0 +1,13 @@
+[package]
+name = "git-diary"
+version = "0.1.0"
+edition = "2024"
+description = "Git-powered personal diary static-site generator using Zola"
+
+[dependencies]
+anyhow = "1"
+chrono = "0.4"
+chrono-tz = "0.10"
+clap = { version = "4", features = ["derive", "env"] }
+tempfile = "3"
+toml = "0.8"

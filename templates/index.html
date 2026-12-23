@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.extra.site_title }}{% endblock title %}
+
+{% block content %}
+<header>
+  <h1>{{ section.extra.site_title }}</h1>
+</header>
+<main>
+  {% if section.extra.months | length == 0 %}
+    <p>no diary entries yet.</p>
+  {% else %}
+    {% for month in section.extra.months %}
+      <section>
+        <h2>{{ month.label }}</h2>
+        <ul>
+          {% for day in month.days %}
+            <li><a href="{{ day.url }}">{{ day.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endfor %}
+  {% endif %}
+</main>
+{% endblock content %}

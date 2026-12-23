@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.extra.display_date }} — {{ page.extra.site_title }}{% endblock title %}
+
+{% block content %}
+<header>
+  <h1><a href="/">{{ page.extra.site_title }}</a></h1>
+  <h2>{{ page.extra.display_date }}</h2>
+</header>
+<main>
+  {% for entry in page.extra.entries %}
+    <hr>
+    <article>
+      <time>{{ entry.time }}</time>
+      <div class="entry-body">{{ entry.message }}</div>
+    </article>
+  {% endfor %}
+  <hr>
+</main>
+<nav aria-label="diary navigation">
+  <span>
+    {% if page.extra.prev is defined %}
+      <a href="{{ page.extra.prev.url }}">&larr; previous day</a>
+    {% endif %}
+  </span>
+  <span>
+    {% if page.extra.next is defined %}
+      <a href="{{ page.extra.next.url }}">next day &rarr;</a>
+    {% endif %}
+  </span>
+</nav>
+{% endblock content %}
