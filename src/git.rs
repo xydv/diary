@@ -97,25 +97,21 @@ fn parse_git_log(bytes: &[u8]) -> Result<Vec<RawCommit>> {
         fields.pop();
     }
 
-    if !fields.len().is_multiple_of(4) {
+    let (chunks, remainder) = fields.as_chunks::<4>();
+    if !remainder.is_empty() {
         bail!(
             "unexpected git log output: expected multiple of 4 null-separated fields, got {}",
             fields.len()
         );
     }
 
-    let mut commits = Vec::with_capacity(fields.len() / 4);
-    for chunk in fields.chunks_exact(4) {
-        let hash = String::from_utf8_lossy(chunk[0]).into_owned();
-        let author_timestamp = String::from_utf8_lossy(chunk[1]).into_owned();
-        let subject = String::from_utf8_lossy(chunk[2]).into_owned();
-        let body = String::from_utf8_lossy(chunk[3]).into_owned();
-
+    let mut commits = Vec::with_capacity(chunks.len());
+    for &[hash, author_timestamp, subject, body] in chunks {
         commits.push(RawCommit {
-            hash,
-            author_timestamp,
-            subject,
-            body,
+            hash: String::from_utf8_lossy(hash).into_owned(),
+            author_timestamp: String::from_utf8_lossy(author_timestamp).into_owned(),
+            subject: String::from_utf8_lossy(subject).into_owned(),
+            body: String::from_utf8_lossy(body).into_owned(),
         });
     }
 
