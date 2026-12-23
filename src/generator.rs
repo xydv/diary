@@ -296,9 +296,9 @@ fn resolve_output_dir(path: &Path) -> Result<PathBuf> {
 
 fn run_zola(staging_root: &Path, output_dir: &Path, config: &SiteConfig) -> Result<()> {
     let output = Command::new(&config.zola_bin)
-        .args(["build", "--root"])
+        .arg("--root")
         .arg(staging_root)
-        .arg("--output-dir")
+        .args(["build", "--output-dir"])
         .arg(output_dir)
         .arg("--base-url")
         .arg(&config.base_url)
